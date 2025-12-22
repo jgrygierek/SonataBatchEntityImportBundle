@@ -1,5 +1,7 @@
 parameters:
     kernel.secret: "this_is_secret"
+    # set by Infection for each of parallel processes, so each of them uses its own database
+    env(TEST_TOKEN): ''
 
 services:
     _defaults:
@@ -9,10 +11,19 @@ services:
 
     JG\SonataBatchEntityImportBundle\Tests\DatabaseLoader: ~
     JG\SonataBatchEntityImportBundle\Tests\Fixtures\Configuration\UserImportConfiguration: ~
+    JG\SonataBatchEntityImportBundle\Tests\Fixtures\Configuration\UserNameNotAllowedImportConfiguration: ~
 
     JG\SonataBatchEntityImportBundle\Tests\Fixtures\Controller\UserAdmin:
         tags:
-            - { name: sonata.admin, manager_type: orm, model_class: JG\SonataBatchEntityImportBundle\Tests\Fixtures\Entity\User, label: 'User' }
+            # code is used in names of roles, e.g. ROLE_ADMIN_USER_IMPORT
+            - { name: sonata.admin, code: admin.user, manager_type: orm, model_class: JG\SonataBatchEntityImportBundle\Tests\Fixtures\Entity\User, label: 'User' }
+
+    JG\SonataBatchEntityImportBundle\Tests\Fixtures\Controller\UserNameNotAllowedAdmin:
+        tags:
+            # controller of admin doesn't support import, import routes use ImportCrudController anyway
+            - { name: sonata.admin, code: admin.user_name_not_allowed, manager_type: orm, model_class: JG\SonataBatchEntityImportBundle\Tests\Fixtures\Entity\User, label: 'User (name not allowed)', controller: JG\SonataBatchEntityImportBundle\Tests\Fixtures\Controller\CrudControllerWithoutImport }
+
+    JG\SonataBatchEntityImportBundle\Tests\Fixtures\Controller\CrudControllerWithoutImport: ~
 
 security:
     firewalls:
@@ -29,7 +40,7 @@ framework:
 doctrine:
     dbal:
         driver: pdo_sqlite
-        url: sqlite://root@localhost/var/sonata_batch_entity_import_test.db
+        url: 'sqlite:///%kernel.project_dir%/var/sonata_batch_entity_import_test%env(TEST_TOKEN)%.db'
 
     orm:
         auto_mapping: true

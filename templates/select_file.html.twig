@@ -1,0 +1,20 @@
+{% extends base_template %}
+
+{% block title %}{{ 'page.title.select_file'|trans({}, 'SonataBatchEntityImportBundle') }}{% endblock %}
+
+{% block navbar_title %}{{ 'page.title.main'|trans({}, 'SonataBatchEntityImportBundle') }}{% endblock %}
+
+{# "form" block is rendered by both layouts of Sonata (standard and ajax), together with flash messages in standard one #}
+{% block form %}
+    <div class="box box-primary">
+        <div class="box-header">
+            <h4 class="box-title">{{ 'page.title.select_file'|trans({}, 'SonataBatchEntityImportBundle') }}</h4>
+        </div>
+        <div class="box-body">
+            {{ form_start(form) }}
+            {{ form_rest(form) }}
+            <button type="submit" id="btn-submit" class="btn btn-primary">{{ 'form.button.import'|trans({}, 'SonataBatchEntityImportBundle') }}</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

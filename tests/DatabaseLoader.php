@@ -32,6 +32,9 @@ readonly class DatabaseLoader
             $schema[] = $this->entityManager->getClassMetadata($entityClass);
         }
 
+        // without schema editor API deprecation is reported by Doctrine ORM
+        $this->entityManager->getConfiguration()->setUseSchemaEditorApi(true);
+
         $schemaTool = new SchemaTool($this->entityManager);
         $schemaTool->dropSchema($schema);
         $schemaTool->createSchema($schema);

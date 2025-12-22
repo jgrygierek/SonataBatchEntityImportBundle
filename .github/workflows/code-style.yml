@@ -1,0 +1,31 @@
+name: Code Style
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+# run triggered by newer commit of pull request cancels the previous one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  code-style:
+    name: Code Style
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - uses: ramsey/composer-install@v3
+
+      - run: composer php-cs-fixer
+
+      - run: composer phpstan
+
+      - run: composer rector

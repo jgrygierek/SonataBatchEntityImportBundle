@@ -1,9 +1,7 @@
-includes:
-	- phpstan-baseline.neon
-
 parameters:
-	level: 5
+	level: max
 	paths:
 		- src
-		- tests
-	phpVersion: 80200
+		# traits are analysed only when they are used by some class
+		- tests/Fixtures/Controller
+	phpVersion: 80400

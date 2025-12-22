@@ -1,0 +1,8 @@
+{% if admin.hasAccess('import') and admin.hasRoute('import') %}
+    <li>
+        <a class="sonata-action-element" href="{{ admin.generateUrl('import') }}">
+            <i class="fas fa-upload" aria-hidden="true"></i>
+            {{ 'menu.button.import'|trans({}, 'SonataBatchEntityImportBundle') }}
+        </a>
+    </li>
+{% endif %}

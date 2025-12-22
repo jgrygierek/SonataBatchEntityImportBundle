@@ -16,11 +16,16 @@ class UserImportConfiguration extends AbstractImportConfiguration
         return User::class;
     }
 
+    public function getAllowedColumns(): array
+    {
+        return ['name'];
+    }
+
     public function getMatrixConstraints(): array
     {
         return [
-            new DatabaseEntityUnique(['entityClassName' => $this->getEntityClassName(), 'fields' => ['name']]),
-            new MatrixRecordUnique(['fields' => ['name']]),
+            new DatabaseEntityUnique(entityClassName: $this->getEntityClassName(), fields: ['name']),
+            new MatrixRecordUnique(fields: ['name']),
         ];
     }
 }

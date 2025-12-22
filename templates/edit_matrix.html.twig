@@ -1,0 +1,47 @@
+{% extends base_template %}
+
+{% block title %}{{ 'page.title.edit_matrix'|trans({}, 'SonataBatchEntityImportBundle') }}{% endblock %}
+
+{% block navbar_title %}{{ 'page.title.main'|trans({}, 'SonataBatchEntityImportBundle') }}{% endblock %}
+
+{# "form" block is rendered by both layouts of Sonata (standard and ajax), together with flash messages in standard one #}
+{% block form %}
+    <div class="box box-primary">
+        <div class="box-header">
+            <h4 class="box-title">{{ 'page.title.edit_matrix'|trans({}, 'SonataBatchEntityImportBundle') }}</h4>
+        </div>
+        <div class="box-body table-responsive">
+            {{ form_start(form) }}
+            <table class="table table-bordered">
+                <tr>
+                    {% if importConfiguration.allowOverrideEntity %}
+                        <th>{{ 'matrix.header.label.override'|trans({}, 'SonataBatchEntityImportBundle') }}</th>
+                    {% endif %}
+                    {% for name, exists in header_info %}
+                        <th>
+                            {% if not exists %}
+                                <div class="label label-danger">{{ 'matrix.header.label.unknown'|trans({}, 'SonataBatchEntityImportBundle') }}</div>
+                            {% endif %}
+
+                            {{ name }}
+                        </th>
+                    {% endfor %}
+                </tr>
+
+                {% for record in form.records %}
+                    <tr>
+                        {% for elem in record.children %}
+                            <td>
+                                {{ form_widget(elem) }}
+                                {{ form_help(elem) }}
+                                {{ form_errors(elem) }}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </table>
+            <button type="submit" id="btn-submit" class="btn btn-primary">{{ 'form.button.import'|trans({}, 'SonataBatchEntityImportBundle') }}</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+# loaded only in "security" environment, used by tests of permissions
+sonata_admin:
+    security:
+        handler: sonata.admin.security.handler.role
+
+security:
+    providers:
+        users:
+            memory:
+                users:
+                    # password has to be set, otherwise random one is generated and logged in user is not the same as user from provider
+                    importer: { password: test, roles: [ROLE_ADMIN_USER_LIST, ROLE_ADMIN_USER_IMPORT] }
+                    viewer: { password: test, roles: [ROLE_ADMIN_USER_LIST, ROLE_ADMIN_USER_CREATE, ROLE_ADMIN_USER_EDIT] }
+                    manager: { password: test, roles: [ROLE_ADMIN_USER_ALL] }

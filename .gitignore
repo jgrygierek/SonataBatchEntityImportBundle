@@ -4,3 +4,6 @@
 .php-cs-fixer.cache
 .phpunit.result.cache
 composer.lock
+infection.html
+coverage.xml
+/.phpunit.cache

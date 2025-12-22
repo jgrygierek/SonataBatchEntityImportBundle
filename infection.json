@@ -1,0 +1,21 @@
+{
+    "$schema": "https://raw.githubusercontent.com/infection/infection/master/resources/schema.json",
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "testFramework": "phpunit",
+    "timeout": 30,
+    "minMsi": 100,
+    "minCoveredMsi": 100,
+    "logs": {
+        "text": "php://stderr",
+        "html": "infection.html"
+    },
+    "mutators": {
+        "@default": true,
+        "ProtectedVisibility": false,
+        "PublicVisibility": false
+    }
+}
