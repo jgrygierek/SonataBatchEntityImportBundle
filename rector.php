@@ -2,23 +2,35 @@
 
 declare(strict_types=1);
 
+use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
+use Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector;
 use Rector\Config\RectorConfig;
-use Rector\Core\ValueObject\PhpVersion;
-use Rector\Doctrine\Set\DoctrineSetList;
-use Rector\Set\ValueObject\SetList;
-use Rector\Symfony\Set\SymfonySetList;
+use Rector\Symfony\Symfony60\Rector\FuncCall\ContainerInterfaceServiceToServiceContainerRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector;
+use Rector\ValueObject\PhpVersion;
 
-return static function (RectorConfig $rectorConfig): void {
-    $rectorConfig->import(SetList::PHP_80);
-    $rectorConfig->import(SetList::PHP_81);
-    $rectorConfig->import(SetList::DEAD_CODE);
-    $rectorConfig->import(SetList::TYPE_DECLARATION);
-    $rectorConfig->import(DoctrineSetList::ANNOTATIONS_TO_ATTRIBUTES);
-    $rectorConfig->import(SymfonySetList::ANNOTATIONS_TO_ATTRIBUTES);
-    $rectorConfig->importNames();
-    $rectorConfig->paths([__DIR__ . '/src', __DIR__ . '/tests']);
-    $rectorConfig->phpVersion(PhpVersion::PHP_81);
-    $rectorConfig->skip([ReturnNeverTypeRector::class]);
-    $rectorConfig->symfonyContainerXml(__DIR__ . '/var/cache/dev/App_KernelDevDebugContainer.xml');
-};
+return RectorConfig::configure()
+    ->withPaths([
+        __DIR__ . '/src',
+        __DIR__ . '/tests',
+    ])
+    ->withComposerBased(twig: true, doctrine: true, phpunit: true, symfony: true)
+    ->withPhpSets(php84: true)
+    ->withPhpVersion(PhpVersion::PHP_84)
+    ->withPreparedSets(
+        typeDeclarations: true,
+        instanceOf: true,
+    )
+    ->withAttributesSets(symfony: true, doctrine: true, phpunit: true)
+    ->withImportNames(removeUnusedImports: true)
+    ->withCodingStyleLevel(10)
+    ->withCodeQualityLevel(10)
+    ->withSkip([
+        ReturnNeverTypeRector::class,
+        NewlineAfterStatementRector::class,
+        NewlineBetweenClassLikeStmtsRector::class,
+        // controller has to get locator of subscribed services (replaced by RegisterServiceSubscribersPass), not the whole container
+        ContainerInterfaceServiceToServiceContainerRector::class => [
+            __DIR__ . '/src/SonataBatchEntityImportBundle.php',
+        ],
+    ]);
